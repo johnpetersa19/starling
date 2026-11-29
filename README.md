@@ -3,7 +3,7 @@
   <img src="https://img.shields.io/badge/Rust-stable-B7410E?logo=rust&logoColor=white" alt="Rust">
   <a href="https://github.com/ludovic111/horizon"><img src="https://img.shields.io/badge/fork%20of-Horizon-F0795A" alt="Fork of Horizon"></a>
   <img src="https://img.shields.io/badge/platform-Android-2A2470" alt="Android">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3B2F7E" alt="MIT license"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-PolyForm%20Shield%20%2B%20Starling%20terms-3B2F7E" alt="PolyForm Shield licence with the Starling Additional Terms"></a>
   <a href="https://discord.gg/7xcp8Y5nkv"><img src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
 </p>
 
@@ -30,9 +30,11 @@
 
 **[Starling v0.9.0](https://github.com/starling-client/starling/releases/latest)**. Already have Starling? Tap **Update** inside the game. New here? Download `starling-0.9.0-arm64-v8a.apk` from [the releases page](https://github.com/starling-client/starling/releases) and open it on the phone (Android asks you to allow installing apps from your browser or file manager).
 
+**Starling Preview**, the next Starling, built on [Sunrise](https://github.com/sunrise-org/sunrise): a test build, published on [the releases page](https://github.com/starling-client/starling/releases) as a pre-release (`starling-preview-arm64-v8a.apk`). It is an app of its own, installed beside the release, with its own `StarlingPreview` folder, worlds, mods and sign-in, and it installs over the earlier Previews.
+
 **You need** Android 8 or newer, a compatible graphics driver, and about 2 GB free. See [Android architectures](docs/android-armv7.md) for ABI, GPU and preparation limits; 32-bit x86 imports prepared resources. Sign in with a Microsoft account that owns Minecraft: Java Edition, or play offline (most servers need the sign-in). No computer: on the first start Starling downloads the game's files from Mojang's servers and prepares them on the phone, once (79 seconds on a POCO F6 Pro, longer on slower phones). Go fishing or change the settings while it works.
 
-Development happens in [starling-client/starling](https://github.com/starling-client/starling), on the `starling` branch, where Starling and Horizon Android are now one app. Builds of every push there are **Starling Preview**, in [GitHub Actions](https://github.com/starling-client/starling/actions/workflows/android.yml) (the `starling-apk-<abi>` artifact of a run; GitHub asks you to sign in to download it): an app of its own, installed beside the release, with its own `StarlingPreview` folder and sign-in. You can also [build it from source](#build-from-source).
+Development happens in [starling-client/starling](https://github.com/starling-client/starling), where Starling and Horizon Android are now one app; Starling on Sunrise is on the `sync-sunrise-1` branch. Builds of every push are **Starling Preview**, in [GitHub Actions](https://github.com/starling-client/starling/actions/workflows/android.yml) (the `starling-apk-<abi>` artifact of a run; GitHub asks you to sign in to download it): an app of its own, installed beside the release, with its own `StarlingPreview` folder and sign-in. You can also [build it from source](#build-from-source).
 
 ## What works today
 
@@ -101,6 +103,8 @@ Starling runs Horizon's mods, on Horizon's newest mod API. Install them from the
 
 Starling's old `.hnmod` mods and WebAssembly mods no longer run: mods made for them need their Horizon versions.
 
+**Starling is moving to Sunrise's mod API.** The next Starling is built on Sunrise, and new mods should be made for Sunrise. Horizon mods that work on Starling today keep working, and so do the mods made for Starling 0.9.0.
+
 ## Build from source
 
 For developers. Requirements: Rust 1.90 or newer with the `aarch64-linux-android` target, [cargo-ndk](https://github.com/bbqsrc/cargo-ndk), the Android SDK (build-tools 35.0.0, platform 36, NDK r28c), a JDK 25 and Python 3.10 or newer.
@@ -135,7 +139,7 @@ Issues and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Ch
 
 ## Licence
 
-[MIT](LICENSE), for the project's original work only, as Horizon's. Dependencies keep their own licences. Minecraft is a trademark of Mojang Synergies AB; Minecraft code and assets belong to Mojang and Microsoft and are covered by the [Minecraft EULA](https://www.minecraft.net/en-us/eula). Prepared resources stay on your devices and are never published.
+The [PolyForm Shield licence with the Starling Additional Terms](LICENSE), adapted from Sunrise's. Code published before the change, Horizon's included, stays under its [MIT licence](LICENSES/MIT-Horizon.txt). Dependencies keep their own licences. Minecraft is a trademark of Mojang Synergies AB; Minecraft code and assets belong to Mojang and Microsoft and are covered by the [Minecraft EULA](https://www.minecraft.net/en-us/eula). Prepared resources stay on your devices and are never published.
 
 Third-party credits and licenses: [Third-party notices](THIRD_PARTY_NOTICES.md).
 
